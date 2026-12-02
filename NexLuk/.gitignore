@@ -482,3 +482,10 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+.env
+__pycache__/
+.pytest_cache/
+
+respuesta_nexus.mp3
+.vs/

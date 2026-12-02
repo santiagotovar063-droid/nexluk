@@ -16,152 +16,174 @@ def dibujar_sidebar():
             """
             <style>
                 section[data-testid="stSidebar"] {
-                    background-color: #0b1120;
-                    border-right: 1px solid #1e293b;
+                    background-color: #0E1220 !important;
+                    border-right: 1px solid rgba(146, 155, 178, 0.14);
                 }
-                .nl-brand {
-                    background: #111827;
-                    border: 1px solid #1e293b;
-                    border-left: 3px solid #2563eb;
-                    border-radius: 8px;
-                    padding: 12px 14px;
+                .sb-brand {
+                    background: linear-gradient(135deg, #121625 0%, #181F31 100%);
+                    border: 1px solid rgba(83, 109, 255, 0.30);
+                    border-radius: 12px;
+                    padding: 14px;
                     margin-bottom: 14px;
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
                 }
-                .nl-brand-title {
-                    color: #f8fafc;
-                    font-size: 1.15rem;
+                .sb-logo {
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 9px;
+                    background: linear-gradient(135deg, #536DFF, #8875FF);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                }
+                .sb-brand-name {
+                    color: #F3F5FC;
+                    font-size: 1.02rem;
                     font-weight: 700;
-                    letter-spacing: 0.4px;
-                    margin: 0;
-                    line-height: 1.2;
+                    line-height: 1.15;
                 }
-                .nl-brand-sub {
-                    color: #94a3b8;
-                    font-size: 0.74rem;
-                    margin: 4px 0 0 0;
-                    letter-spacing: 0.3px;
-                }
-                .nl-section-label {
-                    color: #94a3b8;
+                .sb-brand-tag {
+                    color: #929BB2;
                     font-size: 0.70rem;
+                    margin-top: 2px;
+                }
+                .sb-module {
+                    color: #929BB2;
+                    font-size: 0.68rem;
                     font-weight: 600;
                     text-transform: uppercase;
-                    letter-spacing: 1px;
-                    margin: 14px 0 6px 0;
-                    padding-bottom: 4px;
-                    border-bottom: 1px solid #1e293b;
+                    letter-spacing: 0.09em;
+                    margin: 16px 0 8px 0;
+                    padding-bottom: 5px;
+                    border-bottom: 1px solid rgba(146, 155, 178, 0.14);
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
                 }
-                .nl-cap-row {
+                .sb-cap-row {
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
-                    font-size: 0.76rem;
-                    color: #cbd5e1;
-                    margin: 8px 0 4px 0;
+                    font-size: 0.74rem;
+                    color: #929BB2;
+                    margin: 10px 0 5px 0;
                 }
-                .nl-cap-badge {
-                    background: #1e293b;
-                    color: #60a5fa;
+                .sb-cap-pill {
+                    background: #181F31;
+                    color: #93A6FF;
+                    border: 1px solid rgba(83, 109, 255, 0.32);
                     font-weight: 600;
                     padding: 2px 8px;
-                    border-radius: 10px;
-                    font-size: 0.72rem;
+                    border-radius: 12px;
+                    font-size: 0.70rem;
                 }
-                .nl-cap-bar-bg {
+                .sb-bar-bg {
                     width: 100%;
                     height: 5px;
-                    background: #1e293b;
-                    border-radius: 4px;
+                    background: #181F31;
+                    border-radius: 6px;
                     overflow: hidden;
                     margin-bottom: 10px;
                 }
-                .nl-cap-bar-fill {
+                .sb-bar-fill {
                     height: 100%;
-                    border-radius: 4px;
+                    border-radius: 6px;
                     transition: width 0.25s ease;
                 }
-                .nl-doc-card {
-                    background: #111827;
-                    border: 1px solid #1e293b;
-                    border-radius: 6px;
+                .sb-doc-card {
+                    background: #121625;
+                    border: 1px solid rgba(146, 155, 178, 0.14);
+                    border-radius: 9px;
                     padding: 8px 10px;
                     margin-bottom: 6px;
                 }
-                .nl-doc-name {
-                    color: #e2e8f0;
-                    font-size: 0.80rem;
+                .sb-doc-name {
+                    color: #F3F5FC;
+                    font-size: 0.78rem;
                     font-weight: 600;
                     white-space: nowrap;
                     overflow: hidden;
                     text-overflow: ellipsis;
                     margin-bottom: 4px;
                 }
-                .nl-doc-meta {
+                .sb-doc-meta {
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
-                    font-size: 0.70rem;
-                    color: #94a3b8;
+                    font-size: 0.68rem;
+                    color: #929BB2;
                 }
-                .nl-doc-ext {
-                    background: #172554;
-                    color: #60a5fa;
+                .sb-doc-ext {
+                    background: rgba(83, 109, 255, 0.16);
+                    color: #93A6FF;
                     padding: 1px 6px;
-                    border-radius: 4px;
+                    border-radius: 5px;
                     font-weight: 600;
-                    font-size: 0.66rem;
+                    font-size: 0.64rem;
                 }
                 section[data-testid="stSidebar"] button[kind="primary"] {
-                    background-color: #2563eb;
-                    border: 1px solid #3b82f6;
-                    color: #ffffff;
+                    background: linear-gradient(135deg, #536DFF 0%, #7368FF 100%);
+                    border: none;
+                    color: #FFFFFF;
                     font-weight: 600;
-                    letter-spacing: 0.3px;
-                    border-radius: 6px;
-                    padding: 0.55rem 1rem;
-                    margin-top: 8px;
+                    letter-spacing: 0.02em;
+                    border-radius: 10px;
+                    padding: 0.65rem 1rem;
+                    margin-top: 10px;
+                    box-shadow: 0 6px 18px rgba(83, 109, 255, 0.32);
                 }
                 section[data-testid="stSidebar"] button[kind="primary"]:hover {
-                    background-color: #1d4ed8;
-                    border-color: #60a5fa;
+                    background: linear-gradient(135deg, #435EF2 0%, #6357F5 100%);
+                    box-shadow: 0 8px 22px rgba(83, 109, 255, 0.45);
                 }
             </style>
             """,
             unsafe_allow_html=True,
         )
 
-        # Encabezado corporativo
+        # A. Identidad del sistema
         st.markdown(
             """
-            <div class="nl-brand">
-                <div class="nl-brand-title">NexLuk Core</div>
-                <div class="nl-brand-sub">Asistencia Hibrida y Auditoria Inteligente</div>
+            <div class="sb-brand">
+                <div class="sb-logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke="#FFFFFF" stroke-width="2"/>
+                        <path d="M12 7L16 9.5V14.5L12 17L8 14.5V9.5L12 7Z" fill="#FFFFFF"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="sb-brand-name">NexLuk Core</div>
+                    <div class="sb-brand-tag">CORE 2.0 | Control Center</div>
+                </div>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-        # Credencial API
-        st.markdown('<div class="nl-section-label">Acceso y Credenciales</div>', unsafe_allow_html=True)
+        # B. Acceso y credenciales
+        st.markdown('<div class="sb-module">B. Acceso y Credenciales</div>', unsafe_allow_html=True)
         api_key = st.text_input(
             "Credencial API Gemini",
             type="password",
-            placeholder="Ingresa tu clave API...",
+            placeholder="AIza... (Clave API Gemini)",
             label_visibility="collapsed",
         )
 
-        # Configuracion de analisis (sin ciberseguridad)
-        st.markdown('<div class="nl-section-label">Configuracion de Analisis</div>', unsafe_allow_html=True)
+        # C. Configuracion de analisis
+        st.markdown('<div class="sb-module">C. Configuracion de Analisis</div>', unsafe_allow_html=True)
         modo_seleccionado = st.selectbox(
             "Directiva de Operacion",
             options=["cotidiano", "legal", "auditor"],
             format_func=lambda x: x.capitalize(),
         )
 
-        # Modulo de ingesta
-        st.markdown('<div class="nl-section-label">Modulo de Ingesta</div>', unsafe_allow_html=True)
+        # D. Ingesta documental
+        st.markdown('<div class="sb-module">D. Ingesta Documental</div>', unsafe_allow_html=True)
         archivos_subidos = st.file_uploader(
-            "Cargar documentos (maximo 6)",
+            "Cargar documentos (max. 6)",
             type=["txt", "pdf", "png", "jpg", "jpeg", "eml", "msg"],
             accept_multiple_files=True,
             key="cargador_documentos",
@@ -174,16 +196,16 @@ def dibujar_sidebar():
             total_archivos = 6
 
         porcentaje = int((total_archivos / 6) * 100)
-        color_barra = "#10b981" if total_archivos < 5 else ("#f59e0b" if total_archivos == 5 else "#2563eb")
+        color_barra = "#21C995" if total_archivos < 5 else ("#F59E0B" if total_archivos == 5 else "#536DFF")
 
         st.markdown(
             f"""
-            <div class="nl-cap-row">
+            <div class="sb-cap-row">
                 <span>Capacidad de ingesta</span>
-                <span class="nl-cap-badge">{total_archivos} / 6</span>
+                <span class="sb-cap-pill">{total_archivos} / 6</span>
             </div>
-            <div class="nl-cap-bar-bg">
-                <div class="nl-cap-bar-fill" style="width: {porcentaje}%; background: {color_barra};"></div>
+            <div class="sb-bar-bg">
+                <div class="sb-bar-fill" style="width: {porcentaje}%; background: {color_barra};"></div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -195,10 +217,10 @@ def dibujar_sidebar():
                 tamano = _formatear_tamano(archivo.size)
                 st.markdown(
                     f"""
-                    <div class="nl-doc-card" title="{archivo.name}">
-                        <div class="nl-doc-name">{indice}. {archivo.name}</div>
-                        <div class="nl-doc-meta">
-                            <span class="nl-doc-ext">{ext}</span>
+                    <div class="sb-doc-card" title="{archivo.name}">
+                        <div class="sb-doc-name">{indice}. {archivo.name}</div>
+                        <div class="sb-doc-meta">
+                            <span class="sb-doc-ext">{ext}</span>
                             <span>{tamano}</span>
                         </div>
                     </div>
@@ -206,8 +228,8 @@ def dibujar_sidebar():
                     unsafe_allow_html=True,
                 )
 
-        # Tipo de auditoria
-        st.markdown('<div class="nl-section-label">Tipo de Auditoria</div>', unsafe_allow_html=True)
+        # E. Tipo de auditoria
+        st.markdown('<div class="sb-module">E. Tipo de Auditoria</div>', unsafe_allow_html=True)
         modo_auditoria = st.radio(
             "Modo de procesamiento",
             options=["Auditoria individual", "Auditoria de expediente"],
@@ -216,9 +238,10 @@ def dibujar_sidebar():
         )
         st.session_state.modo_auditoria = modo_auditoria
 
-        # Accion principal
+        # F. Ejecucion
+        st.markdown('<div class="sb-module">F. Ejecucion</div>', unsafe_allow_html=True)
         ejecutar = st.button(
-            "Iniciar Secuencia de Analisis",
+            "Iniciar Analisis Documental",
             type="primary",
             use_container_width=True,
         )
