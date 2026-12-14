@@ -6,3 +6,4 @@ edge-tts
 psycopg[binary]>=3.2,<4.0
 psycopg_pool>=3.2,<4.0
 python-dotenv>=1.0,<2.0
+argon2-cffi
