@@ -15,7 +15,8 @@ from redactor import Redactor
 from formateador import Formateador
 from prompts import GestorPrompts
 from inteligencia import MotorIA
-from memoria_sql import BovedaSQL
+from boveda_neon import BovedaNeon
+from auth_ui import requerir_autenticacion, renderizar_panel_usuario_sidebar
 from estilos import aplicar_estilos
 from interfaz import dibujar_sidebar
 
@@ -41,6 +42,9 @@ if "mostrar_asistente" not in st.session_state:
     st.session_state.mostrar_asistente = False
 if "ultimo_audio" not in st.session_state:
     st.session_state.ultimo_audio = None
+
+# Bloqueo de autenticacion contra Neon (detiene la app si no hay sesion valida)
+contexto_usuario = requerir_autenticacion()
 
 
 def calcular_kpis_reales(archivos_subidos):
@@ -281,8 +285,9 @@ Responde utilizando exclusivamente la informacion disponible en la auditoria. No
                     st.error(f"Error de comunicacion: {str(e)}")
 
 
-# Renderizamos la barra lateral
+# Renderizamos la barra lateral y el control de sesion
 api_key, modo_seleccionado, archivos_subidos, modo_auditoria, ejecutar = dibujar_sidebar()
+renderizar_panel_usuario_sidebar(contexto_usuario)
 
 # 1. BARRA SUPERIOR DE IDENTIDAD
 seccion_actual = "Resultados de Auditoria" if st.session_state.reporte_actual else "Workspace Principal"
@@ -384,7 +389,7 @@ if ejecutar:
                     })
 
                     try:
-                        boveda = BovedaSQL()
+                        boveda = BovedaNeon(contexto_usuario)
                         id_audit = boveda.guardar_registro(
                             archivo=nombre,
                             modo=modo_seleccionado,
@@ -440,7 +445,7 @@ if ejecutar:
                 st.session_state.datos_escudo = datos_escudo
 
                 try:
-                    boveda = BovedaSQL()
+                    boveda = BovedaNeon(contexto_usuario)
                     nombres = ", ".join(d.get("nombre", "Sin nombre") for d in documentos)
                     id_audit = boveda.guardar_registro(
                         archivo=f"EXPEDIENTE: {nombres}",
